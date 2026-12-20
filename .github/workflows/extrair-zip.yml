@@ -1,0 +1,28 @@
+name: Extrair zip temporario
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  extrair:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extrair e substituir index
+        run: |
+          set -e
+          rm -rf /tmp/extraido
+          mkdir -p /tmp/extraido
+          unzip -o meus-apps-contato-rodape.zip -d /tmp/extraido
+          find /tmp/extraido -type f | sort
+          SRC=$(find /tmp/extraido -name index.html -type f | head -n 1)
+          test -n "$SRC"
+          DIR=$(dirname "$SRC")
+          cp -a "$DIR"/. ./
+          rm -f meus-apps-contato-rodape.zip
+          rm -f .github/workflows/extrair-zip.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Atualiza index.html com contato no rodape"
+          git push
