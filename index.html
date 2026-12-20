@@ -1,0 +1,48 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Apps de Tiago Vasconcelos</title><meta name="description" content="Todos os apps criados por Tiago Vasconcelos: publicados, em revisão e em teste.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#fafafa;color:#1f2937}
+.hero{padding:48px 20px 26px;text-align:center;background:#fff;border-bottom:1px solid #eee}
+.hero h1{font-size:clamp(32px,6vw,50px);margin:14px 0 8px;color:#111827}.hero p{color:#6b7280;font-size:17px;margin:0}
+.badge{display:inline-block;background:#f3f4f6;color:#374151;padding:7px 14px;border-radius:999px;font-weight:600;font-size:14px}
+main{max-width:1080px;margin:auto;padding:8px 18px 46px}h2{margin:34px 0 14px;font-size:24px;color:#111827}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:18px;padding:18px}
+.icon{width:64px;height:64px;border-radius:16px;object-fit:cover;background:#eef2ff;color:#4f46e5;display:grid;place-items:center;font-size:24px;font-weight:800}
+.card h3{margin:13px 0 6px;font-size:19px;color:#111827}.card p{color:#6b7280;line-height:1.45;margin:0 0 13px}
+.tag{font-size:12px;font-weight:700;padding:5px 9px;border-radius:999px;background:#dcfce7;color:#166534}
+.tag.rev{background:#fef3c7;color:#92400e}.tag.test{background:#e0f2fe;color:#075985}
+.btn{display:inline-block;margin-top:12px;background:#111827;color:#fff;font-weight:700;text-decoration:none;padding:10px 14px;border-radius:11px}
+.credit{color:#9ca3af;font-size:13px;margin-top:12px}
+footer{text-align:center;padding:30px 18px 42px;color:#6b7280;background:#fff;border-top:1px solid #eee;line-height:1.6}
+</style></head><body>
+<header class="hero"><span class="badge">Desenvolvido por Tiago Vasconcelos</span><h1>Meus Apps</h1><p>Apps criados por Tiago Vasconcelos para iPhone — úteis, leves e feitos para o dia a dia.</p></header>
+<main>
+<h2>✅ Publicados na App Store</h2><section class="grid" id="pub"></section>
+<h2>⏳ Em revisão na Apple</h2><section class="grid" id="rev"></section>
+<h2>🧪 Em teste</h2><section class="grid" id="test"></section>
+</main>
+<footer><strong>© 2026 Tiago Vasconcelos. Todos os direitos reservados.</strong><br>Todos os apps desta página foram desenvolvidos por Tiago Vasconcelos.<br>Contato: tiago.celos@icloud.com</footer>
+<script>
+const apps=[
+["GuiaManeiro: Vagas Remotas","Vagas remotas e concursos, todo dia.","pub","GM","https://apps.apple.com/br/app/id6847819547"],
+["Agenda Manicure: Clientes","Horários, clientes e retorno para manicures.","pub","agenda","https://apps.apple.com/br/app/id6848349304"],
+["Sensi Certa: Mira Pro","Sensibilidade e DPI para FPS.","pub","SC","https://apps.apple.com/br/app/id6849091640"],
+["Nota SEO: Análise de Site","Nota e auditoria do seu site.","pub","SEO","https://apps.apple.com/br/app/id6848885868"],
+["Use First: Food Expiry","Validade de geladeira, despensa e freezer.","pub","usefirst","https://apps.apple.com/br/app/id6848735046"],
+["Prayer Journal: Daily Verse","Versículo diário e diário de oração.","pub","prayer","https://apps.apple.com/br/app/id6849321270"],
+["MEI Scanner PDF: Recibos","Digitalize recibos e exporte PDF para o contador.","rev","MEI",""],
+["Orçamento PDF: Propostas","Orçamentos e propostas em PDF.","rev","R$",""],
+["Fiado Fácil: Quem Te Deve","Controle de fiado e cobranças.","rev","FF",""],
+["Crown & Color: Daily Logic","Jogo diário de lógica, em inglês e português.","rev","crown",""],
+["Remote Tech Jobs: US Salary","Vagas remotas de tecnologia nos EUA com salário.","rev","remote",""],
+["Large Print Maze & Words","Labirinto e caça-palavras em letra grande.","test","maze",""],
+["Onde Ir: Baladas SP","Acompanhe baladas, bares e festas em São Paulo.","test","baladas",""],
+["GuiaManeiro Android","Versão Android em teste fechado.","test","GM",""],
+];
+const labels={pub:"Publicado",rev:"Em revisão",test:"Em teste"};
+for(const [name,desc,st,icon,link] of apps){
+ const isImg=icon.length>3;
+ document.getElementById(st).insertAdjacentHTML('beforeend',`<article class="card">${isImg?`<img class="icon" src="assets/${icon}.png" alt="Ícone ${name}">`:`<div class="icon">${icon}</div>`}<h3>${name}</h3><p>${desc}</p><span class="tag ${st}">${labels[st]}</span>${link?`<br><a class="btn" href="${link}" target="_blank" rel="noopener"> Baixar na App Store</a>`:''}<div class="credit">Desenvolvido por Tiago Vasconcelos · © 2026</div></article>`);
+}
+</script></body></html>
