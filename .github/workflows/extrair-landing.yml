@@ -1,0 +1,26 @@
+name: Extrair landings
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  extrair:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extrair pastas e salvar mantendo index
+        run: |
+          unzip -o apps-landing.zip -x "index.html"
+          echo "--- Arquivos ---"
+          find agenda-manicure crown-color prayer-journal remote-tech-jobs sensi-certa use-first assets -type f | sort
+          ls -l app-ads.txt index.html
+          echo "--- Meta/OG/canonical ---"
+          grep -RInE "og:|twitter:|canonical|facebook|instagram|fbq|connect.facebook" agenda-manicure crown-color prayer-journal remote-tech-jobs sensi-certa use-first app-ads.txt || true
+          echo "--- Todas as URLs ---"
+          grep -RInEo "https?://[^\"' )]+" agenda-manicure crown-color prayer-journal remote-tech-jobs sensi-certa use-first app-ads.txt | head -n 200 || true
+          rm -f apps-landing.zip .github/workflows/extrair-landing.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Extrai landings agenda crown prayer remote sensi usefirst assets e app-ads (mantem index)"
+          git push
