@@ -131,28 +131,9 @@ footer a:hover{text-decoration:underline}
     <div class="logo">C</div>
     <h1>Celos <span>Apps</span></h1>
     <p class="sub">Aplicativos simples, leves e úteis para o dia a dia. Veja os aplicativos já publicados na loja e os que estão em teste.</p>
-    <div class="stats" id="stats"></div>
   </header>
 
-  <div class="controls">
-    <div class="row">
-      <div class="search">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-        <input id="q" type="search" placeholder="Buscar aplicativo…" autocomplete="off" aria-label="Buscar aplicativo">
-      </div>
-      <select id="cat" aria-label="Filtrar por categoria"></select>
-      <select id="sort" aria-label="Ordenar">
-        <option value="status">Ordenar: status</option>
-        <option value="az">Ordenar: A–Z</option>
-        <option value="za">Ordenar: Z–A</option>
-      </select>
-    </div>
-    <div class="chips" id="chips"></div>
-  </div>
-
-  <p class="result-line" id="resultLine"></p>
   <main class="grid" id="grid"></main>
-  <div class="empty" id="empty">Nenhum aplicativo encontrado com esse filtro.<br>Limpe a busca para ver todos.</div>
 
   <footer>
     <p><strong style="color:var(--text)">Celos Apps</strong> — suporte e privacidade</p>
@@ -201,40 +182,11 @@ const APPS = [
   desc:"Velocímetro GPS fácil de ler, com alertas de velocidade, modo HUD e Apple Watch."}
 ];
 
-const grid=document.getElementById('grid'), empty=document.getElementById('empty'),
-      q=document.getElementById('q'), catSel=document.getElementById('cat'),
-      sortSel=document.getElementById('sort'), chipsBox=document.getElementById('chips'),
-      statsBox=document.getElementById('stats'), resultLine=document.getElementById('resultLine');
-let statusFilter='todos';
-
-const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-const count=st=>APPS.filter(a=>a.status===st).length;
-
-// contadores clicáveis
-statsBox.innerHTML =
- `<button class="stat total ${statusFilter==='todos'?'active':''}" data-st="todos"><b>${APPS.length}</b><small>aplicativos</small></button>`+
- Object.entries(STATUS).map(([k,v])=>
-  `<button class="stat" data-st="${k}"><b>${count(k)}</b><small><span class="dot ${v.dot}"></span>${v.label}</small></button>`).join('');
-
-// categorias
-const cats=[...new Set(APPS.map(a=>a.cat))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
-catSel.innerHTML='<option value="">Todas as categorias</option>'+cats.map(c=>`<option>${c}</option>`).join('');
-
-// chips de status
-chipsBox.innerHTML=[['todos','Todos'],...Object.entries(STATUS).map(([k,v])=>[k,v.label])]
-  .map(([k,l])=>`<button class="chip" data-st="${k}">${l}</button>`).join('');
-
-function setStatus(st){ statusFilter=st; render(); }
-statsBox.addEventListener('click',e=>{const b=e.target.closest('[data-st]'); if(b) setStatus(b.dataset.st);});
-chipsBox.addEventListener('click',e=>{const b=e.target.closest('[data-st]'); if(b) setStatus(b.dataset.st);});
-[q,catSel,sortSel].forEach(el=>el.addEventListener('input',render));
-
+const grid=document.getElementById('grid');
 function card(a){
-  const st=STATUS[a.status];
   const storeBtn = a.status==='publicado' && a.store
     ? `<a class="btn primary" href="https://apps.apple.com/app/id${a.store}" target="_blank" rel="noopener">Ver na App Store</a>`
-    : a.status==='revisao' ? `<span class="btn disabled">Em breve na loja</span>`
-    : `<span class="btn disabled">Teste interno</span>`;
+    : `<span class="btn disabled">Em teste</span>`;
   return `<article class="card">
     <div class="top"><img class="icon" src="${a.icon}" alt="Ícone do ${a.name}" loading="lazy">
       <div><h2>${a.name}</h2><div class="cat">${a.cat}</div></div></div>
@@ -242,25 +194,7 @@ function card(a){
     <div class="actions">${storeBtn}</div>
   </article>`;
 }
-
-function render(){
-  document.querySelectorAll('#stats .stat,#chips .chip')
-    .forEach(b=>b.classList.toggle('active',b.dataset.st===statusFilter));
-  const term=norm(q.value.trim());
-  let list=APPS.filter(a=>
-    (statusFilter==='todos'||a.status===statusFilter) &&
-    (!catSel.value||a.cat===catSel.value) &&
-    (!term||norm(a.name+' '+a.cat+' '+a.desc).includes(term)));
-  if(sortSel.value==='az') list.sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'));
-  else if(sortSel.value==='za') list.sort((a,b)=>b.name.localeCompare(a.name,'pt-BR'));
-  else list.sort((a,b)=>STATUS[a.status].order-STATUS[b.status].order||a.name.localeCompare(b.name,'pt-BR'));
-  grid.innerHTML=list.map(card).join('');
-  empty.style.display=list.length?'none':'block';
-  resultLine.textContent=list.length===APPS.length
-    ? `Mostrando todos os ${APPS.length} aplicativos`
-    : `Mostrando ${list.length} de ${APPS.length} aplicativos`;
-}
-render();
+grid.innerHTML=APPS.map(card).join('');
 </script>
 </body>
 </html>
