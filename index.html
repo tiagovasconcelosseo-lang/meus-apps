@@ -186,7 +186,7 @@ const grid=document.getElementById('grid');
 function card(a){
   const storeBtn = a.status==='publicado' && a.store
     ? `<a class="btn primary" href="https://apps.apple.com/app/id${a.store}" target="_blank" rel="noopener">Ver na App Store</a>`
-    : `<span class="btn disabled">Em teste</span>`;
+    : `<span class="btn disabled">Em breve na loja</span>`;
   return `<article class="card">
     <div class="top"><img class="icon" src="${a.icon}" alt="Ícone do ${a.name}" loading="lazy">
       <div><h2>${a.name}</h2><div class="cat">${a.cat}</div></div></div>
