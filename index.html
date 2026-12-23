@@ -229,13 +229,12 @@ function card(a){
     ? `<a class="btn primary" href="https://apps.apple.com/app/id${a.store}" target="_blank" rel="noopener">Ver na App Store</a>`
     : a.status==='revisao' ? `<span class="btn disabled">Em breve na loja</span>`
     : `<span class="btn disabled">Teste interno</span>`;
-  const pageBtn = a.page ? `<a class="btn ghost" href="${a.page}">Privacidade e suporte</a>` : '';
   return `<article class="card">
     <div class="top"><img class="icon" src="${a.icon}" alt="Ícone do ${a.name}" loading="lazy">
       <div><h2>${a.name}</h2><div class="cat">${a.cat}</div></div></div>
     <span class="badge ${st.cls}">${st.label}</span>
     <p>${a.desc}</p>
-    <div class="actions">${storeBtn}${pageBtn}</div>
+    <div class="actions">${storeBtn}</div>
   </article>`;
 }
 
