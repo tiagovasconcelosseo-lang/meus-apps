@@ -26,7 +26,7 @@ body{
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
 header{padding:56px 0 28px;text-align:center}
 .logo{
-  width:76px;height:76px;margin:0 auto 18px;border-radius:22px;
+  width:120px;height:120px;object-fit:cover;margin:0 auto 18px;border-radius:22px;
   background:linear-gradient(135deg,var(--accent),var(--accent2));
   display:flex;align-items:center;justify-content:center;
   font-size:36px;font-weight:800;color:#fff;
@@ -128,7 +128,7 @@ footer a:hover{text-decoration:underline}
 <body>
 <div class="wrap">
   <header>
-    <div class="logo">C</div>
+    <img class="logo" src="assets/celos-apps-logo.png" alt="Logo Celos Apps">
     <h1>Celos <span>Apps</span></h1>
     <p class="sub">Aplicativos simples, leves e úteis para o dia a dia. Veja os aplicativos já publicados na loja e os que estão em teste.</p>
   </header>
@@ -138,13 +138,14 @@ footer a:hover{text-decoration:underline}
   <footer>
     <p><strong style="color:var(--text)">Celos Apps</strong> — suporte e privacidade</p>
     <p><a href="mailto:tiago.celos@icloud.com">tiago.celos@icloud.com</a></p>
-    <p style="font-size:13px;opacity:.75">Atualizado em 22 de dezembro de 2026</p>
+    <p style="font-size:13px;opacity:.75">Atualizado em 24 de dezembro de 2026</p>
   </footer>
 </div>
 
 <script>
 const STATUS = {
   publicado:{label:"Publicado", cls:"publicado", dot:"ok", order:0},
+  revisao:{label:"Aguardando revisão Apple", cls:"revisao", dot:"wait", order:1},
   teste:{label:"Em teste · TestFlight", cls:"teste", dot:"test", order:2}
 };
 const APPS = [
@@ -168,18 +169,20 @@ const APPS = [
   desc:"Labirintos e palavras com letras grandes, fácil de ver e de jogar."},
  {name:"Onde Ir: Baladas SP", cat:"Entretenimento", status:"publicado", icon:"assets/baladas.png", store:"6849754262",
   desc:"Baladas e vida noturna de São Paulo para encontrar onde ir."},
- {name:"MEI Scanner PDF", cat:"Produtividade", status:"teste", icon:"assets/mei.png",
+ {name:"MEI Scanner PDF: Recibos", cat:"Produtividade", status:"publicado", icon:"assets/mei.png", store:"6848184458",
   desc:"Escaneie documentos e gere PDF pelo celular, simples e rápido."},
- {name:"Orçamento PDF: Propostas", cat:"Negócios", status:"teste", icon:"assets/orcamento.png",
+ {name:"Orçamento PDF: Propostas", cat:"Negócios", status:"revisao", icon:"assets/orcamento.png",
   desc:"Monte orçamentos e propostas em PDF para enviar ao cliente."},
- {name:"Fiado Fácil: Quem Te Deve", cat:"Finanças", status:"teste", icon:"assets/fiado.png",
+ {name:"Fiado Fácil: Quem Te Deve", cat:"Finanças", status:"revisao", icon:"assets/fiado.png",
   desc:"Controle quem te deve, valores e pagamentos, sem caderninho."},
  {name:"Storm Radar: Large Print", cat:"Clima", status:"publicado", icon:"assets/storm.png", store:"6849961653",
   desc:"Radar de tempestades e clima com letras grandes, fácil de ler."},
- {name:"FollowUp: Lead & Quote Tracker", cat:"Negócios", status:"teste", icon:"assets/followup.png", store:"6850413219",
+ {name:"FollowUp: Lead & Quote Tracker", cat:"Negócios", status:"revisao", icon:"assets/followup.png", store:"6850413219",
   desc:"Não perca orçamento: acompanhe clientes e faça follow-up por SMS e WhatsApp."},
- {name:"Speedometer MPH: Large Print", cat:"Utilidades", status:"teste", icon:"assets/speed.png", store:"6850830690",
-  desc:"Velocímetro GPS fácil de ler, com alertas de velocidade, modo HUD e Apple Watch."}
+ {name:"Speedometer MPH: Large Print", cat:"Utilidades", status:"revisao", icon:"assets/speed.png", store:"6850830690",
+  desc:"Velocímetro GPS fácil de ler, com alertas de velocidade, modo HUD e Apple Watch."},
+ {name:"Gig Miles: Trip Tracker", cat:"Negócios", status:"teste", icon:"assets/gigmiles.png", store:"6851853439",
+  desc:"Controle de milhas para entregadores e motoristas, com relatórios PDF e CSV para impostos."}
 ];
 
 const grid=document.getElementById('grid');
@@ -190,7 +193,7 @@ function card(a){
   return `<article class="card">
     <div class="top"><img class="icon" src="${a.icon}" alt="Ícone do ${a.name}" loading="lazy">
       <div><h2>${a.name}</h2><div class="cat">${a.cat}</div></div></div>
-    <p>${a.desc}</p>
+    <span class="badge ${STATUS[a.status].cls}">${STATUS[a.status].label}</span><p>${a.desc}</p>
     <div class="actions">${storeBtn}</div>
   </article>`;
 }
