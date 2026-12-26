@@ -130,7 +130,7 @@ footer a:hover{text-decoration:underline}
   <header>
     <img class="logo" src="assets/celos-apps-logo.png" alt="Logo Celos Apps">
     <h1>Celos <span>Apps</span></h1>
-    <p class="sub">Aplicativos simples, leves e úteis para o dia a dia. Veja os aplicativos já publicados na loja e os que estão em teste.</p>
+    <p class="sub">Aplicativos simples, leves e úteis para o dia a dia. Veja os aplicativos já publicados na loja e os que estão aguardando revisão da Apple.</p>
   </header>
 
   <main class="grid" id="grid"></main>
@@ -138,7 +138,7 @@ footer a:hover{text-decoration:underline}
   <footer>
     <p><strong style="color:var(--text)">Celos Apps</strong> — suporte e privacidade</p>
     <p><a href="mailto:tiago.celos@icloud.com">tiago.celos@icloud.com</a></p>
-    <p style="font-size:13px;opacity:.75">Atualizado em 24 de dezembro de 2026</p>
+    <p style="font-size:13px;opacity:.75">Atualizado em 26 de dezembro de 2026</p>
   </footer>
 </div>
 
@@ -179,14 +179,18 @@ const APPS = [
   desc:"Radar de tempestades e clima com letras grandes, fácil de ler."},
  {name:"FollowUp: Lead & Quote Tracker", cat:"Negócios", status:"publicado", icon:"assets/followup.png", store:"6850413219",
   desc:"Não perca orçamento: acompanhe clientes e faça follow-up por SMS e WhatsApp."},
- {name:"Speedometer MPH: Large Print", cat:"Utilidades", status:"revisao", icon:"assets/speed.png", store:"6850830690",
+ {name:"Speedometer MPH: Large Print", cat:"Utilidades", status:"publicado", icon:"assets/speed.png", store:"6850830690",
   desc:"Velocímetro GPS fácil de ler, com alertas de velocidade, modo HUD e Apple Watch."},
  {name:"Gig Miles: Trip Tracker", cat:"Negócios", status:"revisao", icon:"assets/gigmiles.png", store:"6851853439",
   desc:"Controle de milhas para entregadores e motoristas, com relatórios PDF e CSV para impostos."},
- {name:"Pet Vaccine Tracker: Reminders", cat:"Estilo de vida", status:"teste", icon:"assets/petvaccine.png",
+ {name:"Pet Vaccine Tracker: Reminders", cat:"Estilo de vida", status:"revisao", icon:"assets/petvaccine.png", store:"6851960523",
   desc:"Carteira de vacinação do pet com lembretes de vacina, antipulgas e vermífugo, e PDF para hotelzinho e banho."},
- {name:"Plant Identifier: Water Care", cat:"Estilo de vida", status:"teste", icon:"assets/plantidentifier.png",
-  desc:"Identifique a planta por foto e receba lembrete de molhar, adubar e trocar de vaso. Em português e inglês."}
+ {name:"Plant Identifier: Water Care", cat:"Estilo de vida", status:"revisao", icon:"assets/plantidentifier.png", store:"6852163972",
+  desc:"Identifique a planta por foto e receba lembrete de molhar, adubar e trocar de vaso. Em português e inglês."},
+ {name:"Crypto Tracker: Large Print", cat:"Finanças", status:"revisao", icon:"assets/crypto.png", store:"6852241769",
+  desc:"Preços de criptomoedas com letras grandes, favoritos, alertas e calculadoras de juros, dividendos e DCA."},
+ {name:"Pickleball Score: Large Print", cat:"Esportes", status:"revisao", icon:"assets/pickleball.png", store:"6852428480",
+  desc:"Placar de pickleball com letras grandes, chamada de saque por voz, fila de open play e torneio."}
 ];
 
 const grid=document.getElementById('grid');
