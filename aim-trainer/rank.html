@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aim Trainer — World Rank 🏆 Rank Mundial</title>
+<meta name="description" content="Aim Trainer World Rank: Flick, Precision, Reaction and Hard Challenge leaderboards. Top 5 emblems, top 100 players, search your player ID. No account — just your name.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:radial-gradient(1000px 500px at 50% -100px,#1b2450,#0a0d1a 60%);color:#eef1ff;min-height:100vh}
+.wrap{max-width:920px;margin:auto;padding:28px 16px 64px}
+header{text-align:center}h1{font-size:clamp(30px,6vw,46px);margin:8px 0 4px;letter-spacing:.5px}
+.sub{color:#aab3d6;margin:0 0 18px}
+.lang{position:absolute;top:16px;right:16px;background:#141a33;color:#eef1ff;border:1px solid #2a3468;border-radius:999px;padding:8px 14px;cursor:pointer;font-weight:700}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:18px 0}
+.tab{background:#141a33;border:1px solid #2a3468;color:#cdd6ff;border-radius:999px;padding:10px 18px;cursor:pointer;font-weight:800;font-size:15px}
+.tab.on{background:#33f28c;color:#06240f;border-color:#33f28c}
+.stats{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:6px 0 20px}
+.stat{background:#11172e;border:1px solid #232c58;border-radius:14px;padding:10px 18px;text-align:center;min-width:130px}
+.stat b{display:block;font-size:22px;color:#33f28c}.stat span{font-size:12px;color:#93a0c9;text-transform:uppercase;letter-spacing:1px}
+.podium{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:10px 0 24px}
+.card{background:linear-gradient(180deg,#151c3d,#0e1330);border:1px solid #2a3468;border-radius:18px;padding:18px 10px;text-align:center;position:relative;overflow:hidden}
+.card .pos{font-size:13px;color:#93a0c9;font-weight:800;letter-spacing:2px}
+.card .name{font-size:19px;font-weight:900;margin:8px 0 2px;word-break:break-word}
+.card .pid{color:#93a0c9;font-size:13px}.card .pts{font-size:26px;font-weight:900;margin-top:8px}
+.card .ttl{font-weight:900;font-size:13px;letter-spacing:1px;margin-top:4px}
+.emblem{width:74px;height:74px;margin:6px auto;border-radius:50%;display:grid;place-items:center;font-size:34px;position:relative;border:3px solid}
+.emblem:after{content:"";position:absolute;inset:5px;border-radius:50%;border:1px solid currentColor;opacity:.45}
+.emblem i{position:absolute;right:-4px;bottom:-4px;width:26px;height:26px;border-radius:50%;font-style:normal;font-size:14px;font-weight:900;color:#0a0d1a;display:grid;place-items:center}
+.r1{color:#ffcc33;border-color:#ffcc33;background:rgba(255,204,51,.14);box-shadow:0 0 28px rgba(255,204,51,.45)}.r1 i{background:#ffcc33}
+.r2{color:#d9e0f2;border-color:#d9e0f2;background:rgba(217,224,242,.12)}.r2 i{background:#d9e0f2}
+.r3{color:#f28c4d;border-color:#f28c4d;background:rgba(242,140,77,.13)}.r3 i{background:#f28c4d}
+.r4{color:#a666ff;border-color:#a666ff;background:rgba(166,102,255,.14)}.r4 i{background:#a666ff}
+.r5{color:#33d9ff;border-color:#33d9ff;background:rgba(51,217,255,.13)}.r5 i{background:#33d9ff}
+.search{display:flex;gap:8px;max-width:520px;margin:0 auto 18px}
+.search input{flex:1;background:#11172e;border:1px solid #2a3468;border-radius:12px;color:#fff;padding:12px 14px;font-size:16px;text-transform:uppercase}
+.search button,.refresh{background:#33f28c;border:0;border-radius:12px;padding:12px 18px;font-weight:900;cursor:pointer;color:#06240f}
+table{width:100%;border-collapse:collapse;background:#0e1330;border:1px solid #232c58;border-radius:16px;overflow:hidden}
+th,td{padding:12px 10px;text-align:left;border-bottom:1px solid #1b2347;font-size:15px}
+th{color:#93a0c9;font-size:12px;text-transform:uppercase;letter-spacing:1px;background:#11172e}
+tr.me{background:rgba(51,242,140,.13)}tr.top5 td:first-child{font-weight:900}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.msg{text-align:center;color:#aab3d6;padding:26px 10px}
+.how{background:#11172e;border:1px solid #232c58;border-radius:18px;padding:20px 22px;margin-top:26px;line-height:1.65}
+.how h2{margin-top:0}.cta{display:inline-block;background:#33f28c;color:#06240f;font-weight:900;border-radius:14px;padding:14px 22px;text-decoration:none;margin-top:8px}
+footer{text-align:center;color:#7783ad;margin-top:30px;font-size:14px}footer a{color:#33f28c}
+@media(max-width:560px){th:nth-child(5),td:nth-child(5){display:none}}
+</style></head><body>
+<button class="lang" id="langBtn">PT 🇧🇷</button>
+<div class="wrap">
+<header>
+<div style="font-size:44px">🎯🏆</div>
+<h1 id="title">World Rank</h1>
+<p class="sub" id="subtitle">Aim Trainer: Flick &amp; Reaction — the best aim in the world, live.</p>
+</header>
+
+<div class="tabs" id="tabs"></div>
+
+<div class="stats">
+<div class="stat"><b id="stPlayers">—</b><span id="stPlayersL">Players</span></div>
+<div class="stat"><b id="stTop">—</b><span id="stTopL">Top score</span></div>
+<div class="stat"><b id="stMode">—</b><span id="stModeL">Mode</span></div>
+</div>
+
+<div class="podium" id="podium"></div>
+
+<form class="search" id="searchForm">
+<input id="searchInput" placeholder="TIAGO-7K2P9" maxlength="14" autocomplete="off">
+<button type="submit" id="searchBtn">Find me</button>
+</form>
+<div id="meBox"></div>
+
+<div id="tableBox"><p class="msg" id="loading">Loading rank…</p></div>
+<p style="text-align:center"><button class="refresh" id="refreshBtn">↻ Refresh</button></p>
+
+<section class="how">
+<h2 id="howTitle">How to enter the rank</h2>
+<ol id="howList">
+<li>Open <b>Aim Trainer</b> on your iPhone and tap the <b>Rank 🌍</b> tab.</li>
+<li>Type your <b>name</b> — no account, no e-mail, no password. The app creates your player ID (letters + numbers, like <b>TIAGO-7K2P9</b>).</li>
+<li>Train for 60 seconds. Your best score in each mode goes to the world rank automatically.</li>
+<li>Reach the <b>Top 5</b> to earn an emblem: 👑 Aim King, 🔥 Legend, 🎯 Master, ⚡ Elite or ⭐ Pro.</li>
+</ol>
+<a class="cta" href="https://apps.apple.com/app/id6853933958" id="cta">📱 Get Aim Trainer on the App Store</a>
+</section>
+
+<footer>
+<p id="footNote">Scores update live from the app. Only your best score per mode counts.</p>
+<p><a href="./">Support</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></p>
+</footer>
+</div>
+<script>
+const API="https://aim-trainer-rank.tiago-celos.workers.dev";
+const MODES=["challenge","flick","precision","reaction"];
+const T={
+en:{title:"World Rank",subtitle:"Aim Trainer: Flick & Reaction — the best aim in the world, live.",players:"Players",top:"Top score",mode:"Mode",find:"Find me",refresh:"↻ Refresh",loading:"Loading rank…",empty:"No players in this rank yet. Be the first! 🎯",error:"Rank server is warming up. Try refresh in a moment.",rank:"Rank",player:"Player",score:"Score",acc:"Accuracy",best:"Best hit",you:"You",notfound:"ID not found in this mode yet — train once in the app and come back!",how:"How to enter the rank",cta:"📱 Get Aim Trainer on the App Store",foot:"Scores update live from the app. Only your best score per mode counts.",lang:"PT 🇧🇷",
+modes:{challenge:"🔥 Hard Challenge",flick:"⚡ Flick",precision:"🎯 Precision",reaction:"⏱ Reaction"},
+titles:["👑 AIM KING","🔥 LEGEND","🎯 MASTER","⚡ ELITE","⭐ PRO"],icons:["👑","🔥","🎯","⚡","⭐"]},
+pt:{title:"Rank Mundial",subtitle:"Aim Trainer: Flick & Reaction — a melhor mira do mundo, ao vivo.",players:"Jogadores",top:"Maior pontuação",mode:"Modo",find:"Me encontrar",refresh:"↻ Atualizar",loading:"Carregando rank…",empty:"Nenhum jogador neste rank ainda. Seja o primeiro! 🎯",error:"Servidor do rank aquecendo. Tente atualizar em instantes.",rank:"Posição",player:"Jogador",score:"Pontos",acc:"Precisão",best:"Melhor acerto",you:"Você",notfound:"ID ainda não está neste modo — treine uma vez no app e volte!",how:"Como entrar no rank",cta:"📱 Baixar o Aim Trainer na App Store",foot:"Pontuações ao vivo direto do app. Só vale seu melhor resultado por modo.",lang:"EN 🇺🇸",
+modes:{challenge:"🔥 Desafio Difícil",flick:"⚡ Flick",precision:"🎯 Precisão",reaction:"⏱ Reação"},
+titles:["👑 REI DA MIRA","🔥 LENDA","🎯 MESTRE","⚡ ELITE","⭐ PRO"],icons:["👑","🔥","🎯","⚡","⭐"]}};
+let lang=(navigator.language||"en").toLowerCase().startsWith("pt")?"pt":"en";
+let mode="challenge", myId=(localStorage.getItem("aimId")||"").toUpperCase(), data=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function applyLang(){const t=T[lang];document.documentElement.lang=lang==="pt"?"pt-BR":"en";
+$("title").textContent=t.title;$("subtitle").textContent=t.subtitle;$("langBtn").textContent=t.lang;
+$("stPlayersL").textContent=t.players;$("stTopL").textContent=t.top;$("stModeL").textContent=t.mode;
+$("searchBtn").textContent=t.find;$("refreshBtn").textContent=t.refresh;$("howTitle").textContent=t.how;
+$("cta").textContent=t.cta;$("footNote").textContent=t.foot;
+$("tabs").innerHTML=MODES.map(m=>`<button class="tab ${m===mode?"on":""}" data-m="${m}">${t.modes[m]}</button>`).join("");
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{mode=b.dataset.m;applyLang();load();});
+$("stMode").textContent=t.modes[mode].replace(/^\S+\s/,"");render();}
+function render(){const t=T[lang];if(!data)return;
+$("stPlayers").textContent=data.total;$("stTop").textContent=data.entries[0]?data.entries[0].score.toLocaleString():"—";
+$("podium").innerHTML=data.entries.slice(0,5).map(e=>`<div class="card"><div class="pos">#${e.rank}</div>
+<div class="emblem r${e.rank}">${t.icons[e.rank-1]}<i>${e.rank}</i></div>
+<div class="name">${esc(e.name)}</div><div class="pid">${esc(e.id)}</div>
+<div class="ttl" style="color:inherit">${t.titles[e.rank-1]}</div>
+<div class="pts">${e.score.toLocaleString()}</div></div>`).join("");
+if(!data.entries.length){$("tableBox").innerHTML=`<p class="msg">${t.empty}</p>`;}
+else{$("tableBox").innerHTML=`<table><thead><tr><th>${t.rank}</th><th>${t.player}</th><th class="num">${t.score}</th><th class="num">${t.acc}</th><th class="num">${t.best}</th></tr></thead><tbody>${
+data.entries.map(e=>`<tr class="${e.rank<=5?"top5":""} ${myId&&e.id===myId?"me":""}"><td>${e.rank<=5?t.icons[e.rank-1]+" ":""}#${e.rank}</td>
+<td><b>${esc(e.name)}</b><br><small style="color:#93a0c9">${esc(e.id)}${e.rank<=5?" · "+t.titles[e.rank-1]:""}</small></td>
+<td class="num"><b>${e.score.toLocaleString()}</b></td><td class="num">${Math.round(e.accuracy||0)}%</td>
+<td class="num">${e.bestMs?e.bestMs+" ms":"—"}</td></tr>`).join("")}</tbody></table>`;}
+if(myId){if(data.me){const e=data.me;$("meBox").innerHTML=`<p class="msg">⭐ <b>${t.you}: #${e.rank}</b> — ${esc(e.name)} (${esc(e.id)}) · ${e.score.toLocaleString()} ${t.score.toLowerCase()}${e.rank<=5?" · "+t.titles[e.rank-1]:""}</p>`;}
+else{$("meBox").innerHTML=`<p class="msg">${t.notfound}</p>`;}}}
+async function load(){try{const r=await fetch(`${API}/rank?mode=${mode}${myId?"&id="+encodeURIComponent(myId):""}`,{cache:"no-store"});
+if(!r.ok)throw 0;data=await r.json();render();}
+catch(e){if(!data)$("tableBox").innerHTML=`<p class="msg">${T[lang].error}</p>`;}}
+$("langBtn").onclick=()=>{lang=lang==="pt"?"en":"pt";applyLang();};
+$("refreshBtn").onclick=load;
+$("searchForm").onsubmit=e=>{e.preventDefault();myId=$("searchInput").value.trim().toUpperCase();
+localStorage.setItem("aimId",myId);load();};
+if(myId)$("searchInput").value=myId;
+applyLang();load();setInterval(load,60000);
+</script></body></html>
